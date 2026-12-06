@@ -1,0 +1,1174 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Sans:wght@400;500;600;700;800&family=Inter+Tight:wght@400;500;600;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --ink: #0d0d0d;
+  --ink-soft: #171717;
+  --paper: #f5f4f0;
+  --white: #ffffff;
+  --orange: #ff542d;
+  --yellow: #f6d400;
+  --blue: #0a2bd8;
+  --muted: #6f6f6a;
+  --line: #deddd8;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', 'Inter Tight', Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =========================================================
+   PSEUDO-ELEMENTS & GLOBAL PSEUDO-CLASSES
+   ========================================================= */
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+:is(a, button, input):focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   ANNOUNCEMENT BAR
+   ========================================================= */
+.announcement {
+  background: var(--ink);
+  color: var(--yellow);
+  text-align: center;
+  padding: 10px 15px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  position: relative;
+  z-index: 25;
+}
+
+.announcement::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--orange);
+  margin-right: 10px;
+  vertical-align: middle;
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+.announcement span {
+  padding: 0 10px;
+  color: var(--orange);
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.75); }
+}
+
+/* =========================================================
+   STICKY HEADER & NAVBAR
+   ========================================================= */
+.site-header {
+  background: rgba(245, 244, 240, 0.94);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid rgba(13, 13, 13, 0.08);
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.site-header:has(input:focus) {
+  border-bottom-color: var(--orange);
+  background: var(--white);
+}
+
+.navbar {
+  max-width: 1440px;
+  margin: auto;
+  min-height: 76px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 31px;
+  font-weight: 700;
+  letter-spacing: -2px;
+}
+
+.logo span {
+  color: var(--orange);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 12px;
+  font-weight: 700;
+  position: relative;
+  padding: 8px 0;
+  transition: color 0.25s ease;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--orange);
+  transition: width 0.25s ease;
+}
+
+.nav-links li:first-child a {
+  color: var(--orange);
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--orange);
+}
+
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after {
+  width: 100%;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-bottom: 1.5px solid #aaa;
+  padding: 6px 0;
+  transition: border-color 0.25s ease;
+}
+
+.search-box span {
+  font-size: 20px;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.search-box input {
+  width: 135px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+}
+
+.search-box input::placeholder {
+  color: #888;
+  letter-spacing: 0.4px;
+}
+
+.search-box:focus-within {
+  border-color: var(--orange);
+}
+
+.search-box:has(input:not(:placeholder-shown)) span {
+  color: var(--orange);
+  transform: scale(1.1);
+}
+
+.cart-link {
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+}
+
+.cart-link span {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  background: var(--ink);
+  color: var(--yellow);
+  border-radius: 50%;
+  margin-left: 6px;
+  font-size: 11px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.cart-link:hover span {
+  background: var(--orange);
+  color: var(--white);
+  transform: scale(1.1);
+}
+
+/* =========================================================
+   MOLTEN INK LOADER + HERO SECTION
+   ========================================================= */
+.mit-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.mit-loader canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mit-hero {
+  position: relative;
+  min-height: 90svh;
+  background: var(--yellow);
+  color: var(--ink);
+  font-family: 'Inter Tight', 'Space Grotesk', sans-serif;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(20px, 3vw, 40px) clamp(16px, 3.5vw, 48px);
+}
+
+.mit-nav-bar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+}
+
+.mit-x {
+  width: 22px;
+  height: 22px;
+  display: block;
+  color: var(--ink);
+}
+
+.mit-orb {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 24px;
+  color: var(--ink);
+}
+
+.mit-pills {
+  display: flex;
+  gap: 8px;
+}
+
+.mit-pill {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 6px 14px;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.mit-pill:hover {
+  background: var(--ink);
+  color: var(--yellow);
+  transform: translateY(-2px);
+}
+
+.mit-pill:active {
+  transform: scale(0.95);
+}
+
+.mit-head {
+  position: relative;
+  z-index: 4;
+  margin-top: clamp(28px, 6svh, 70px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 2.2px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.eyebrow-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--orange);
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.mit-mark {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.08em;
+  line-height: 0.86;
+  white-space: nowrap;
+}
+
+.mit-name {
+  font-family: 'Inter Tight', 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: clamp(60px, 14vw, 220px);
+  letter-spacing: -0.065em;
+}
+
+.mit-script {
+  font-family: 'Caveat', 'Segoe Script', cursive;
+  font-weight: 700;
+  font-size: clamp(66px, 14.5vw, 230px);
+  letter-spacing: -0.02em;
+  line-height: 0.72;
+  padding: 0 0.14em;
+  margin: 0 -0.14em;
+  color: var(--ink);
+  -webkit-mask-image: linear-gradient(90deg, #000 var(--w, 100%), transparent calc(var(--w, 100%) + 6%));
+  mask-image: linear-gradient(90deg, #000 var(--w, 100%), transparent calc(var(--w, 100%) + 6%));
+}
+
+.mit-tag {
+  margin-top: clamp(22px, 3vw, 42px);
+  max-width: 390px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.mit-tag::first-line {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.mit-hero-cta {
+  margin-top: 26px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 26px;
+  padding: 15px 22px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.button span {
+  font-size: 17px;
+  transition: transform 0.25s ease;
+}
+
+.button:hover span {
+  transform: translate(3px, -3px);
+}
+
+.button-dark {
+  background: var(--ink);
+  color: var(--yellow);
+}
+
+.button-dark:hover {
+  background: var(--orange);
+  color: var(--white);
+  transform: translateY(-4px);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.mit-inkc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  display: block;
+}
+
+.mit-gadget {
+  position: absolute;
+  z-index: 3;
+  left: 62%;
+  top: 57%;
+  width: clamp(210px, 30vw, 480px);
+  height: auto;
+  border-radius: 24px;
+  transform: translate(-50%, -50%) rotate(-10deg);
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.35));
+  pointer-events: none;
+}
+
+.mit-cue {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.mit-cue:hover svg {
+  transform: translateY(4px);
+  transition: transform 0.25s ease;
+}
+
+/* =========================================================
+   MOLTEN INK STICKY EXPANDING SHOWREEL
+   ========================================================= */
+.mit-reel {
+  position: relative;
+  height: 185svh;
+  background: var(--yellow);
+}
+
+.mit-reel-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mit-reel-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--blue);
+  will-change: clip-path;
+}
+
+.mit-reel-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(13, 13, 13, 0.1) 35%, rgba(13, 13, 13, 0.72) 100%);
+  pointer-events: none;
+}
+
+.mit-reel-card img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 118%;
+  height: 118%;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+}
+
+.mit-reel-cap {
+  position: absolute;
+  z-index: 2;
+  left: clamp(20px, 4vw, 56px);
+  bottom: clamp(28px, 5vw, 60px);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mit-reel-cap small {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+
+.mit-reel-cap b {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(32px, 5.5vw, 78px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+/* =========================================================
+   MOLTEN INK CURVED EDGE & MANIFESTO
+   ========================================================= */
+.mit-about {
+  position: relative;
+  z-index: 2;
+  margin-top: -14svh;
+  padding: calc(14svh + clamp(40px, 6vw, 95px)) clamp(18px, 4vw, 56px) clamp(48px, 6vw, 90px);
+}
+
+.mit-about-edge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 14svh;
+  display: block;
+}
+
+.mit-about-body {
+  position: relative;
+  background: var(--yellow);
+  max-width: 1440px;
+  margin: auto;
+}
+
+.mit-about::after {
+  content: '';
+  position: absolute;
+  inset: 14svh 0 0 0;
+  background: var(--yellow);
+  z-index: -1;
+}
+
+.mit-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin: 0 0 18px;
+}
+
+.mit-manifesto {
+  margin: 0;
+  font-family: 'Inter Tight', 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: clamp(26px, 4.3vw, 68px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+.mit-manifesto span {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.05em;
+}
+
+.mit-manifesto span i {
+  display: block;
+  font-style: normal;
+  will-change: transform;
+}
+
+.mit-manifesto span:first-child i {
+  padding-left: 34%;
+}
+
+.manifesto-pillars {
+  margin-top: 38px;
+  padding-left: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  border-top: 1px solid rgba(13, 13, 13, 0.2);
+  padding-top: 26px;
+}
+
+.manifesto-pillars li {
+  font-size: 13px;
+  line-height: 1.65;
+  font-weight: 500;
+  padding-left: 6px;
+}
+
+.manifesto-pillars li::marker {
+  content: '◆ ';
+  color: var(--orange);
+  font-size: 12px;
+}
+
+.manifesto-pillars li::first-letter {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.25em;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* =========================================================
+   CATEGORIES SECTION
+   ========================================================= */
+.section-wrap {
+  max-width: 1440px;
+  margin: auto;
+  padding: 85px 5%;
+}
+
+.section-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 35px;
+  gap: 20px;
+}
+
+.dark-eyebrow {
+  color: var(--orange);
+  margin-bottom: 12px;
+}
+
+.section-top h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(36px, 5vw, 58px);
+  letter-spacing: -2.5px;
+  line-height: 1;
+}
+
+.section-top h2 em,
+.promo h2 em {
+  font-style: normal;
+  color: var(--orange);
+}
+
+.section-heading::after {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 3px;
+  background: var(--orange);
+  margin-top: 14px;
+}
+
+.section-side-note {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+  text-align: right;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.category-tile {
+  min-height: 245px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+  background: #343434;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(130deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.74));
+  z-index: 0;
+}
+
+.category-tile > * {
+  position: relative;
+  z-index: 1;
+}
+
+.category-tile:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 18px 34px rgba(13, 13, 13, 0.18);
+}
+
+.category-run {
+  background: linear-gradient(135deg, #a94b34, #292929);
+}
+
+.category-life {
+  background: linear-gradient(135deg, #7b817e, #242424);
+}
+
+.category-train {
+  background: linear-gradient(135deg, #b7a38c, #292929);
+}
+
+.category-tile span {
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.category-tile strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 34px;
+  letter-spacing: -1px;
+}
+
+.category-tile strong::after {
+  content: ' ↗';
+  font-size: 20px;
+  color: var(--yellow);
+}
+
+.category-tile b {
+  font-size: 11px;
+  letter-spacing: 0.6px;
+}
+
+/* =========================================================
+   COLLECTION + MOLTEN INK LIQUID BLOB REVEAL GRID
+   ========================================================= */
+.mit-works {
+  position: relative;
+  background: var(--white);
+  isolation: isolate;
+}
+
+.mit-works-c {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+.collection-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.filter-row {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+  margin-bottom: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-tab {
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.filter-tab:hover,
+.filter-tab.is-active {
+  background: var(--ink);
+  color: var(--yellow);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 18px;
+}
+
+.product-card {
+  min-width: 0;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card:has(.product-tag) {
+  border-color: rgba(255, 84, 45, 0.28);
+}
+
+.product-image {
+  height: 240px;
+  background: rgba(241, 240, 237, 0.72);
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.product-card:nth-child(even) .product-image {
+  background: rgba(238, 237, 233, 0.56);
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.08) rotate(-2deg);
+}
+
+.product-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  background: var(--orange);
+  color: var(--white);
+  padding: 6px 9px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.product-card:nth-child(3n) .product-tag {
+  background: var(--ink);
+  color: var(--yellow);
+}
+
+.product-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 0 10px;
+}
+
+.product-info h3 {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.product-info p {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.product-info strong {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.product-link {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 10px 0 2px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--ink);
+  transition: color 0.2s ease;
+}
+
+.product-link span {
+  color: var(--orange);
+  font-size: 16px;
+}
+
+.product-link:hover,
+.product-link.is-added {
+  color: var(--orange);
+}
+
+.product-card:last-child .product-link::after {
+  content: 'NEW SEASON';
+  color: var(--orange);
+  font-size: 8px;
+  letter-spacing: 1px;
+  margin-left: auto;
+  padding-right: 8px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.empty-state:empty {
+  display: none;
+}
+
+/* =========================================================
+   PROMO BANNER
+   ========================================================= */
+.promo {
+  background: var(--orange);
+  color: var(--white);
+  min-height: 390px;
+  padding: 65px 10%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+}
+
+.promo-mark {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(180px, 32vw, 390px);
+  font-weight: 700;
+  letter-spacing: -30px;
+  line-height: 0.8;
+  color: rgba(255, 255, 255, 0.18);
+  transform: rotate(-12deg);
+}
+
+.promo-copy {
+  max-width: 470px;
+  position: relative;
+  z-index: 1;
+}
+
+.promo-copy .eyebrow {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.promo h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(48px, 6vw, 76px);
+  letter-spacing: -4px;
+  line-height: 0.92;
+}
+
+.promo h2 em {
+  color: var(--ink);
+}
+
+.promo-copy > p:not(.eyebrow) {
+  font-size: 14px;
+  line-height: 1.75;
+  margin: 22px 0;
+}
+
+.promo-copy > p:not(.eyebrow)::first-letter {
+  font-size: 1.5em;
+  font-weight: 800;
+  color: var(--yellow);
+}
+
+.promo .button-dark:hover {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+/* =========================================================
+   MOLTEN INK INTERACTIVE FOOTER
+   ========================================================= */
+.mit-foot {
+  position: relative;
+  background: var(--ink);
+  color: var(--yellow);
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(360px, 58svh, 600px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(24px, 3.5vw, 48px) clamp(18px, 4vw, 52px);
+}
+
+.mit-foot-c {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  display: block;
+}
+
+.mit-sign {
+  position: relative;
+  margin: 0 0 clamp(36px, 6vw, 72px);
+  display: flex;
+  justify-content: center;
+}
+
+.mit-sign b {
+  font-family: 'Inter Tight', 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: clamp(54px, 12.5vw, 195px);
+  letter-spacing: -0.045em;
+  line-height: 0.85;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.mit-gl {
+  position: relative;
+  display: inline-block;
+}
+
+.mit-foot-badge {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -48%) rotate(-8deg);
+  font-size: clamp(30px, 5vw, 76px);
+  color: var(--orange);
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+}
+
+.mit-foot-row {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px 24px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  border-top: 1px solid rgba(246, 212, 0, 0.22);
+  padding-top: 20px;
+}
+
+.mit-foot-row > :first-child {
+  justify-self: start;
+}
+
+.mit-foot-row > :last-child {
+  justify-self: end;
+}
+
+.mit-foot-row a {
+  color: var(--yellow);
+  border-bottom: 1px solid rgba(246, 212, 0, 0.35);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.mit-foot-row a:hover {
+  color: var(--orange);
+  border-color: var(--orange);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px;
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+@media (max-width: 1000px) {
+  .navbar { padding: 0 4%; }
+  .nav-links { gap: 16px; }
+  .search-box { display: none; }
+  .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .manifesto-pillars { grid-template-columns: 1fr; gap: 16px; }
+  .mit-foot-row { grid-template-columns: 1fr; }
+  .mit-foot-row > :last-child { justify-self: start; }
+}
+
+@media (max-width: 720px) {
+  .announcement { font-size: 8px; }
+  .navbar { min-height: 70px; flex-wrap: wrap; padding: 12px 5%; gap: 12px; }
+  .logo { font-size: 27px; }
+  .nav-links { order: 3; width: 100%; justify-content: space-between; gap: 8px; overflow-x: auto; }
+  .nav-links a { font-size: 10px; white-space: nowrap; }
+  .nav-actions { margin-left: auto; }
+  .mit-pills { display: none; }
+  .mit-mark { flex-wrap: wrap; }
+  .mit-gadget { left: 50%; top: 72%; width: clamp(180px, 56vw, 290px); }
+  .mit-manifesto span:first-child i { padding-left: 0; }
+  .section-wrap { padding: 60px 5%; }
+  .section-top { align-items: flex-start; flex-direction: column; }
+  .section-side-note { text-align: left; }
+  .category-grid { grid-template-columns: 1fr; }
+  .category-tile { min-height: 180px; }
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+  .product-image { height: 170px; }
+  .product-info { flex-direction: column; gap: 6px; }
+  .promo { padding: 55px 7%; }
+  .promo-mark { position: absolute; left: -15px; bottom: 15px; font-size: 220px; }
+  .promo-copy { margin-left: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

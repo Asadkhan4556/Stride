@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="STRIDE sneaker store — molten ink edition. Discover running, lifestyle and training sneakers built to move beyond limits.">
+  <title>STRIDE — Move Beyond Limits | Molten Ink Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Sans:wght@400;500;600;700;800&family=Inter+Tight:wght@400;500;600;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Molten Ink Dot-Field WebGL Loader -->
+  <div class="mit-loader" id="mit-loader" aria-hidden="true">
+    <canvas id="mit-loader-canvas"></canvas>
+  </div>
+
+  <!-- Top Announcement -->
+  <div class="announcement">
+    FREE DELIVERY ON ORDERS OVER Rs. 15,000 <span>•</span> MOLTEN INK SEASON 2026
+  </div>
+
+  <!-- Sticky Site Navigation -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="logo" href="#home">STRIDE<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#showreel">Showreel</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#collection">Collection</a></li>
+        <li><a href="#about">Manifesto</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="sneaker-search" type="search" placeholder="Search sneakers" aria-label="Search sneakers">
+        </label>
+        <a class="cart-link" href="#collection" aria-label="Shopping bag">Bag <span id="bag-count">0</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- MOLTEN INK HERO SECTION -->
+    <section class="mit-hero" id="home" aria-label="Hero">
+      <div class="mit-nav-bar" aria-hidden="true">
+        <svg class="mit-x" viewBox="0 0 24 24">
+          <g fill="currentColor">
+            <circle cx="12" cy="12" r="3.2" />
+            <circle cx="5" cy="5" r="3" />
+            <circle cx="19" cy="5" r="3" />
+            <circle cx="5" cy="19" r="3" />
+            <circle cx="19" cy="19" r="3" />
+          </g>
+        </svg>
+        <svg class="mit-orb" viewBox="0 0 46 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.4">
+            <ellipse cx="23" cy="12" rx="21" ry="10" />
+            <ellipse cx="23" cy="12" rx="21" ry="5" />
+            <line x1="2" y1="12" x2="44" y2="12" />
+          </g>
+        </svg>
+        <div class="mit-pills">
+          <a class="mit-pill" href="#collection" data-filter="Running">Running</a>
+          <a class="mit-pill" href="#collection" data-filter="Lifestyle">Lifestyle</a>
+          <a class="mit-pill" href="#collection" data-filter="Training">Training</a>
+        </div>
+      </div>
+
+      <div class="mit-head">
+        <p class="eyebrow mit-eyebrow"><span class="eyebrow-dot"></span> THE NEW SEASON / 2026</p>
+        <h1 class="mit-mark" aria-label="STRIDE studio">
+          <span class="mit-name" id="mit-name" aria-hidden="true">STRIDE</span>
+          <span class="mit-script" id="mit-script" aria-hidden="true">studio</span>
+        </h1>
+        <p class="mit-tag">Made for the everyday athlete. Sneakers built for comfort, motion &amp; pace.</p>
+        <div class="mit-hero-cta">
+          <a class="button button-dark" href="#collection">Shop the collection <span>↗</span></a>
+        </div>
+      </div>
+
+      <!-- Interactive WebGL Ink Layer -->
+      <canvas class="mit-inkc" id="mit-ink-canvas" aria-hidden="true"></canvas>
+
+      <!-- Floating Hero Sneaker -->
+      <img
+        id="mit-gadget"
+        class="mit-gadget"
+        src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=85"
+        alt="STRIDE Air Motion Red athletic sneaker"
+        width="650"
+        height="450"
+      >
+
+      <!-- Scroll Cue -->
+      <a class="mit-cue" href="#showreel" aria-label="Scroll to showreel">
+        <svg width="40" height="70" viewBox="0 0 40 70" aria-hidden="true">
+          <line x1="20" y1="0" x2="20" y2="44" stroke="#0d0d0d" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round" />
+          <path d="M20 44 C34 48 38 60 28 66 C22 70 12 69 8 63 C3 55 9 47 20 44 Z" fill="#0d0d0d" />
+        </svg>
+        Scroll
+      </a>
+    </section>
+
+    <!-- MOLTEN INK STICKY EXPANDING SHOWREEL -->
+    <section class="mit-reel" id="showreel" aria-label="Showreel">
+      <div class="mit-reel-pin">
+        <div class="mit-reel-card" id="mit-reel-card">
+          <img
+            id="mit-reel-img"
+            src="https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=1600&q=85"
+            alt="STRIDE sneakers in motion"
+            width="1600"
+            height="1066"
+          >
+          <div class="mit-reel-cap">
+            <small>Lookbook 2026 · Molten Ink Drop</small>
+            <b>Built to move.</b>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOLTEN INK CURVED EDGE & MANIFESTO -->
+    <section class="mit-about" id="about" aria-label="Manifesto">
+      <svg class="mit-about-edge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path id="mit-edge-path" d="M0,100 C25,15 75,15 100,100 L100,101 L0,101 Z" fill="#f6d400" />
+      </svg>
+      <div class="mit-about-body">
+        <p class="mit-kicker">Our Story · Who We Are</p>
+        <p class="mit-manifesto">
+          <span><i data-line="">STRIDE is a modern</i></span>
+          <span><i data-line="">sneaker studio built on craft.</i></span>
+          <span><i data-line="">We design for bold movement,</i></span>
+          <span><i data-line="">comfort and everyday pace.</i></span>
+        </p>
+        <ul class="manifesto-pillars">
+          <li>Featherweight responsive cushioning tuned for city streets and track intervals</li>
+          <li>Breathable knit uppers paired with high-grip vulcanized rubber outsoles</li>
+          <li>Small-batch colorways crafted with molten contrast and timeless silhouettes</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SHOP BY STYLE / CATEGORIES -->
+    <section class="category-section section-wrap" id="categories">
+      <div class="section-top">
+        <div class="section-heading">
+          <p class="eyebrow dark-eyebrow">FIND YOUR FIT</p>
+          <h2>SHOP BY <em>STYLE</em></h2>
+        </div>
+        <p class="section-side-note">Whatever moves you,<br>there's a pair for it.</p>
+      </div>
+      <div class="category-grid">
+        <a class="category-tile category-run" href="#collection" data-filter="Running">
+          <span>01 / PERFORMANCE</span>
+          <strong>RUNNING</strong>
+          <b>Explore</b>
+        </a>
+        <a class="category-tile category-life" href="#collection" data-filter="Lifestyle">
+          <span>02 / EVERYDAY</span>
+          <strong>LIFESTYLE</strong>
+          <b>Explore</b>
+        </a>
+        <a class="category-tile category-train" href="#collection" data-filter="Training">
+          <span>03 / MOVEMENT</span>
+          <strong>TRAINING</strong>
+          <b>Explore</b>
+        </a>
+      </div>
+    </section>
+
+    <!-- FRESH FINDS + MOLTEN INK LIQUID BLOB REVEAL GRID -->
+    <section class="collection-section mit-works" id="collection" aria-label="Sneaker Collection">
+      <canvas class="mit-works-c" id="mit-works-canvas" aria-hidden="true"></canvas>
+      <div class="section-wrap collection-inner">
+        <div class="section-top collection-heading">
+          <div class="section-heading">
+            <p class="eyebrow dark-eyebrow">THE STRIDE EDIT</p>
+            <h2>FRESH <em>FINDS.</em></h2>
+          </div>
+          <p class="section-side-note">Move your pointer across the grid<br>to reveal the molten color tiles.</p>
+        </div>
+
+        <div class="filter-row">
+          <span id="filter-count">20 PICKS FOR EVERYDAY MOVEMENT</span>
+          <div class="filter-tabs" role="tablist" aria-label="Filter sneakers by category">
+            <button type="button" class="filter-tab is-active" data-filter="all">All</button>
+            <button type="button" class="filter-tab" data-filter="Running">Running</button>
+            <button type="button" class="filter-tab" data-filter="Lifestyle">Lifestyle</button>
+            <button type="button" class="filter-tab" data-filter="Training">Training</button>
+            <button type="button" class="filter-tab" data-filter="Everyday">Everyday</button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid">
+          <article class="product-card" data-card="" data-category="Running" data-title="Air Motion" data-tile="#ff4b3a">
+            <a class="product-image" href="#about"><span class="product-tag">BESTSELLER</span><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80" alt="Red sports sneaker" loading="lazy"></a>
+            <div class="product-info"><div><h3>Air Motion Red</h3><p>Running · Red / White</p></div><strong>Rs. 12,500</strong></div>
+            <button type="button" class="product-link add-to-bag">Add to bag <span>+</span></button>
+          </article>
+
+          <article class="product-card" data-card="" data-category="Lifestyle" data-title="Classic Court" data-tile="#9ff27a">
+            <a class="product-image" href="#about"><span class="product-tag">NEW</span><img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=80" alt="White casual sneaker" loading="lazy"></a>
+            <div class="product-info"><div><h3>Classic Court</h3><p>Lifestyle · White</p></div><strong>Rs. 10,999</strong></div>
+            <button type="button" class="product-link add-to-bag">Add to bag <span>+</span></button>
+          </article>
+
+          <article class="product-card" data-card="" data-category="Running" data-title="Velocity" data-tile="#ff6a1a">
+            <a class="product-image" href="#about"><img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=700&q=80" alt="Sport running shoe" loading="lazy"></a>
+            <div class="product-info"><div><h3>Velocity Runner</h3><p>Running · Multi</p></div><strong>Rs. 14,500</strong></div>
+            <button type="button" class="product-link add-to-bag">Add to bag <span>+</span></button>
+          </article>
+
+          <article class="product-card" data-card="" data-category="Lifestyle" data-title="Street Form" data-tile="#c9a7ff">
+            <a class="product-image" href="#about"><img src="https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=700&q=80" alt="Modern sneaker" loading="lazy"></a>
+            <div class="product-info"><div><h3>Street Form</h3><p>Lifestyle · Neutral</p></div><strong>Rs. 11,800</strong></div>
+            <button type="button" class="product-link add-to-bag">Add to bag <span>+</span></button>
+          </article>
+
+          <article class="product-card" data-card="" data-category="Everyday" data-title="Cloud Step" data-tile="#4aa3ff">
+            <a class="product-image" href="#about"><span class="product-tag">POPULAR</span><img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=700&q=80" alt="White and grey sneaker" loading="lazy"></a>
+            <div class="product-info"><div><h3>Cloud Step</h3><p>Everyday · White / Grey</p></div><strong>Rs. 13,200</strong></div>
+            <button type="button" class="product-link add-to-bag">Add to bag <span>+</span></button>
+          </article>
+
+          <article class="product-card" data-card="" data-category="Training" data-title="Flex Trainer" data-tile="#ffc2a1">
+            <a class="product-image" href="#about"><img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=700&q=80" alt="Athletic footwear style" loading="lazy"></a>
+            <div class="product-info"><div><h3>Flex Trainer</h3><p>Training · Dark</p></div><strong>Rs. 9,900</strong></div>
+            <button type="button" class="product-link add-to-bag">Add to bag <span>+</span></button>
+          </article>
+
+          <article class="product-card" data-card="" data-category="Lifestyle" data-title="Everyday Low" data-tile="#ff8fd0">
+            <a class="product-image" href="#about"><img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=700&q=80" alt="White low-top sneaker" loading="lazy"></a>
+            <div class="product-info"><div><h3>Everyday Low</h3><p>Lifestyle · White</p></div><strong>Rs. 10,500</strong></div>
+            <button type="button" class="product-link add-to-bag">Add to bag <span>+</span></button>
+          </article>
+
+          <article class="product-card" data-card="" data-category="Running" data-title="Pulse Runner" data-tile="#3fe0c5">
+            <a class="product-image" href="#about"><span class="product-tag">LIMITED</span><img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=700&q=80" alt="Colourful running sneaker" loading="lazy"></a>
+            <div class="product-info"><div><h3>Pulse Runner</h3><p>Running · Colour Mix</p></div><strong>Rs. 15,000</strong></div>
+            <button type="button" class="product-link add-to-bag">Add to bag <span>+</span></button>
+          </article>
+
+          <article class="product-card" data-card="" data-category="Lifestyle" data-title="Mono Street" data-tile="#ffb000">
+            <a class="product-image" href="#about"><img src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=700&q=80" alt="Minimal sports shoe" loading="lazy"></a>
+            <div class="product-info"><div><h3>Mono Street</h3><p>Lifestyle · Black / White</p></div><strong>Rs. 12,000</strong></div>
+            <button type="button" class="product-link add-to-bag">Add to bag <span>+</span></button>
+          </article>
+
+          <article class="product-card" data-card="" data-category="Training" data-title="Core Trainer" data-tile="#8ad1ff">
+            <a class="product-image" href="#about"><img src="https://images.unsplash.com/photo-1600185365778-7875a359b5b0?auto=format&fit=crop&w=700&q=80" alt="Modern training sneaker" loading="lazy"></a>
+            <div class="product-info"><div><h3>Core Trainer</h3><p>Training · White / Black</p></div><strong>Rs. 11,400</strong></div>
+            <button type="button" class="product-link add-to-bag">Add to bag <span>+</span></button>
+          </article>
+
+          <article class="product-card" data-card="" data-category="Lifestyle" data-title="Daily" data-tile="#ff4b3a">
+            <a class="product-image" href="#about"><img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=700&q=80&sat=-30" alt="Neutral everyday sneaker" loading="lazy"></a>
+            <div class="product-info"><div><h3>Daily Essential</h3><p>Lifestyle · Stone</p></div><strong>Rs. 9,800</strong></div>
+            <button type="button" class="product-link add-to-bag">Add to bag <span>+</span></button>
+          </article>
+
+          <article class="product-card" data-card="" data-category="Running" data-title="Night Dash" data-tile="#9ff27a">
+            <a class="product-image" href="#about"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80&sat=-60" alt="Dark toned running sneaker" loading="lazy"></a>
+            <div class="product-info"><div><h3>Night Dash</h3><p>Running · Dark</p></div><strong>Rs. 13,700</strong></div>
+            <button type="button" class="product-link add-to-bag">Add to bag <span>+</span></button>
+          </article>
+
+          <article class="product-card" data-card="" data-category="Lifestyle" data-title="Urban" data-tile="#ff6a1a">
+            <a class="product-image" href="#about"><img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=80&sat=-40" alt="Grey casual sneaker" loading="lazy"></a>
+            <div class="product-info"><div><h3>Urban Classic</h3><p>Lifestyle · Grey</p></div><strong>Rs. 10,700</strong></div>
+            <button type="button" class="product-link add-to-bag">Add to bag <span>+</span></button>
+          </article>
+
+          <article class="product-card" data-card="" data-category="Running" data-title="Swift Pace" data-tile="#c9a7ff">
+            <a class="product-image" href="#about"><img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=700&q=80&sat=-40" alt="Neutral performance sneaker" loading="lazy"></a>
+            <div class="product-info"><div><h3>Swift Pace</h3><p>Running · Neutral</p></div><strong>Rs. 14,200</strong></div>
+            <button type="button" class="product-link add-to-bag">Add to bag <span>+</span></button>
+          </article>
+
+          <article class="product-card" data-card="" data-category="Lifestyle" data-title="Retro Move" data-tile="#4aa3ff">
+            <a class="product-image" href="#about"><img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=700&q=80&sat=-50" alt="Classic everyday shoe" loading="lazy"></a>
+            <div class="product-info"><div><h3>Retro Move</h3><p>Lifestyle · Classic</p></div><strong>Rs. 12,900</strong></div>
+            <button type="button" class="product-link add-to-bag">Add to bag <span>+</span></button>
+          </article>
+
+          <article class="product-card" data-card="" data-category="Training" data-title="Track Pro" data-tile="#ffc2a1">
+            <a class="product-image" href="#about"><img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=700&q=80&sat=-50" alt="Performance running shoe" loading="lazy"></a>
+            <div class="product-info"><div><h3>Track Pro</h3><p>Training · Sport</p></div><strong>Rs. 13,500</strong></div>
+            <button type="button" class="product-link add-to-bag">Add to bag <span>+</span></button>
+          </article>
+
+          <article class="product-card" data-card="" data-category="Lifestyle" data-title="Blackline" data-tile="#ff8fd0">
+            <a class="product-image" href="#about"><img src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=700&q=80&sat=-60" alt="Black and white sneaker" loading="lazy"></a>
+            <div class="product-info"><div><h3>Blackline</h3><p>Lifestyle · Black</p></div><strong>Rs. 11,600</strong></div>
+            <button type="button" class="product-link add-to-bag">Add to bag <span>+</span></button>
+          </article>
+
+          <article class="product-card" data-card="" data-category="Training" data-title="Lift Off" data-tile="#3fe0c5">
+            <a class="product-image" href="#about"><img src="https://images.unsplash.com/photo-1600185365778-7875a359b5b0?auto=format&fit=crop&w=700&q=80&sat=-50" alt="Lightweight sport sneaker" loading="lazy"></a>
+            <div class="product-info"><div><h3>Lift Off</h3><p>Training · Light</p></div><strong>Rs. 12,300</strong></div>
+            <button type="button" class="product-link add-to-bag">Add to bag <span>+</span></button>
+          </article>
+
+          <article class="product-card" data-card="" data-category="Running" data-title="City Runner" data-tile="#ffb000">
+            <a class="product-image" href="#about"><span class="product-tag">NEW</span><img src="https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=700&q=80&sat=-30" alt="Street style sneaker" loading="lazy"></a>
+            <div class="product-info"><div><h3>City Runner</h3><p>Running · Street</p></div><strong>Rs. 14,900</strong></div>
+            <button type="button" class="product-link add-to-bag">Add to bag <span>+</span></button>
+          </article>
+
+          <article class="product-card" data-card="" data-category="Everyday" data-title="Stride" data-tile="#8ad1ff">
+            <a class="product-image" href="#about"><img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=700&q=80&sat=-40" alt="Everyday athletic sneaker" loading="lazy"></a>
+            <div class="product-info"><div><h3>Stride Everyday</h3><p>Everyday · Sport</p></div><strong>Rs. 10,200</strong></div>
+            <button type="button" class="product-link add-to-bag">Add to bag <span>+</span></button>
+          </article>
+        </div>
+        <p class="empty-state" id="empty-state" hidden>No sneakers match your filter. Try another keyword or reset to All.</p>
+      </div>
+    </section>
+
+    <!-- PROMO BANNER -->
+    <section class="promo">
+      <div class="promo-mark" aria-hidden="true">S.</div>
+      <div class="promo-copy">
+        <p class="eyebrow">NOT JUST A SHOE</p>
+        <h2>MAKE EVERY<br>STEP <em>COUNT.</em></h2>
+        <p>Good days start with a good pair. Find the fit that feels like you and outrun the ordinary.</p>
+        <a class="button button-dark" href="#collection">Explore STRIDE <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- MOLTEN INK INTERACTIVE FOOTER -->
+  <footer class="mit-foot" id="contact">
+    <canvas class="mit-foot-c" id="mit-foot-canvas" aria-hidden="true"></canvas>
+    <h2 class="mit-sign">
+      <b id="mit-sign">
+        STEP <span class="mit-gl">O<span class="mit-foot-badge" aria-hidden="true">⚡</span></span>UT
+      </b>
+    </h2>
+    <div class="mit-foot-row">
+      <a href="mailto:hello@stride-sneakers.com">hello@stride-sneakers.com</a>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#showreel">Showreel</a>
+        <a href="#categories">Categories</a>
+        <a href="#collection">Collection</a>
+      </div>
+      <span>© 2026 STRIDE. Molten Ink Edition.</span>
+    </div>
+  </footer>
+
+  <!-- Molten Ink WebGL + Scroll + Store Interactions -->
+  <script>
+    (() => {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // ---------- Store interactions: search, category filter, bag counter ----------
+      const searchInput = document.getElementById("sneaker-search");
+      const cards = Array.from(document.querySelectorAll("#product-grid .product-card"));
+      const filterTabs = Array.from(document.querySelectorAll(".filter-tab"));
+      const filterTriggers = Array.from(document.querySelectorAll("[data-filter]"));
+      const filterCount = document.getElementById("filter-count");
+      const emptyState = document.getElementById("empty-state");
+      const bagCountEl = document.getElementById("bag-count");
+      let activeFilter = "all";
+      let bagCount = 0;
+
+      const applyFilters = () => {
+        const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+        let visible = 0;
+        cards.forEach((card) => {
+          const cat = (card.dataset.category || "").toLowerCase();
+          const text = card.textContent.toLowerCase();
+          const matchCat = activeFilter === "all" || cat === activeFilter.toLowerCase();
+          const matchText = !q || text.includes(q);
+          const show = matchCat && matchText;
+          card.hidden = !show;
+          if (show) visible++;
+        });
+        if (filterCount) {
+          filterCount.textContent = visible + " PICK" + (visible === 1 ? "" : "S") + " FOR EVERYDAY MOVEMENT";
+        }
+        if (emptyState) emptyState.hidden = visible > 0;
+        worksBox = sizeCanvas(worksCanvas, worksEl);
+        paintTiles();
+      };
+
+      filterTriggers.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.dataset.filter || "all";
+          filterTabs.forEach((t) => t.classList.toggle("is-active", (t.dataset.filter || "all").toLowerCase() === activeFilter.toLowerCase()));
+          applyFilters();
+        });
+      });
+
+      if (searchInput) searchInput.addEventListener("input", applyFilters);
+
+      document.querySelectorAll(".add-to-bag").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          bagCount++;
+          if (bagCountEl) bagCountEl.textContent = String(bagCount);
+          const orig = btn.innerHTML;
+          btn.classList.add("is-added");
+          btn.innerHTML = 'Added to bag <span>✓</span>';
+          setTimeout(() => {
+            btn.classList.remove("is-added");
+            btn.innerHTML = orig;
+          }, 900);
+        });
+      });
+
+      // ---------- Molten Ink Timeline & Math ----------
+      const T = {
+        loaderOut: [1.85, 2.25],
+        heroIn: 1.9,
+        scriptWrite: [2.15, 3.0],
+        swoosh: [2.1, 3.3],
+        gadgetIn: [2.25, 2.85],
+      };
+      const LOADER_END = T.loaderOut[1];
+      const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+      const span = (t, ab) => clamp01((t - ab[0]) / (ab[1] - ab[0]));
+      const easeOut3 = (x) => 1 - Math.pow(1 - x, 3);
+      const easeInOut3 = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+      function swooshAt(u) {
+        const P = [
+          [0.3, 0.08],
+          [0.55, 0.42],
+          [0.86, 0.58],
+          [0.76, 0.96],
+          [0.46, 0.69],
+          [0.2, 0.58],
+          [0.03, 0.85],
+        ];
+        const s = clamp01(u) * (P.length - 1);
+        const i = Math.min(P.length - 2, Math.floor(s));
+        const f = s - i;
+        const p0 = P[Math.max(0, i - 1)];
+        const p1 = P[i];
+        const p2 = P[i + 1];
+        const p3 = P[Math.min(P.length - 1, i + 2)];
+        const cr = (a, b, c, d) =>
+          0.5 * (2 * b + (-a + c) * f + (2 * a - 5 * b + 4 * c - d) * f * f + (-a + 3 * b - 3 * c + d) * f * f * f);
+        return [cr(p0[0], p1[0], p2[0], p3[0]), cr(p0[1], p1[1], p2[1], p3[1])];
+      }
+
+      function inkLife(age, hold) {
+        if (age < hold) return 1;
+        const k = (age - hold) / 0.3;
+        return k >= 1 ? 0 : 1 - k * k;
+      }
+
+      // ---------- WebGL Shaders from Molten Ink Template ----------
+      const VERT = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+      const INK_FRAG = [
+        "precision highp float;",
+        "uniform vec2 uRes;uniform float uDpr;uniform vec3 uPts[64];uniform int uCount;uniform float uTime;",
+        "uniform vec3 uInk;uniform int uMode;uniform sampler2D uTex;uniform float uHasTex;",
+        "float field(vec2 q){float f=0.;for(int i=0;i<64;i++){if(i>=uCount)break;vec3 b=uPts[i];vec2 d=q-b.xy;float k=clamp(1.-dot(d,d)/(4.*b.z*b.z+.001),0.,1.);f+=2.37*k*k*k;}return f;}",
+        "void main(){",
+        " vec2 q=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)/uDpr;",
+        " float f=field(q);",
+        " float w=fwidth(f)*1.2+0.02;",
+        " float a=smoothstep(1.-w,1.+w,f);",
+        " vec2 uv=gl_FragCoord.xy/uRes;",
+        " vec4 tex=uHasTex>0.5?texture2D(uTex,uv):vec4(0.);",
+        " vec3 col;",
+        " if(uMode==1){",
+        "  float fs=field(q+vec2(26.,-30.));",
+        "  float rim=1.-smoothstep(1.,1.6,fs);",
+        "  col=mix(tex.rgb,vec3(0.05),rim*0.92);",
+        " }else{",
+        "  vec3 irid=0.55+0.45*cos(6.2832*(f*0.22+q.x*0.0016-q.y*0.001+uTime*0.12+vec3(0.,0.33,0.67)));",
+        "  float edge=1.-smoothstep(1.,2.4,f);",
+        "  vec3 chrome=mix(vec3(.97,.97,.95),irid,.18+.82*edge);",
+        "  col=mix(uInk,chrome,tex.r);",
+        " }",
+        " gl_FragColor=vec4(col*a,a);",
+        "}",
+      ].join("\n");
+
+      const LOADER_FRAG = [
+        "precision highp float;",
+        "uniform vec2 uRes;uniform float uDpr;uniform float uT;",
+        "float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}",
+        "float cl(float x){return clamp(x,0.,1.);}",
+        "float sp(float t,float a,float b){return cl((t-a)/(b-a));}",
+        "float eo(float x){return 1.-pow(1.-x,3.);}",
+        "float markSdf(vec2 q,float t){",
+        " float grow=eo(sp(t,0.,.25));float sp2=eo(sp(t,.25,.65));",
+        " float r=7.*grow+2.*sp2;float d=length(q)-r*(1.-sp2*.25);",
+        " float s=14.*sp2;",
+        " for(int i=0;i<4;i++){float a=.7854+1.5708*float(i);vec2 c=vec2(cos(a),sin(a))*s;d=smin(d,length(q-c)-r*.8,8.*sp2+.01);}",
+        " return d;}",
+        "float fieldSdf(vec2 q,float t,float maxD){",
+        " float g=34.;mat2 R=mat2(.7071,-.7071,.7071,.7071);vec2 p=R*q;",
+        " vec2 cell=floor(p/g);float d=1e5;",
+        " float front=eo(sp(t,.9,1.8))*maxD*1.15;float flood=sp(t,1.55,1.95);",
+        " for(int j=-1;j<=1;j++){float dr=1e5;",
+        "  for(int i=-1;i<=1;i++){",
+        "   vec2 c=(cell+vec2(float(i),float(j))+.5)*g;vec2 cw=c*R;float D=length(cw);",
+        "   float on=cl((front-D)/(maxD*.12));",
+        "   float core=cl(1.-D/(maxD*.6))*cl((t-1.1)/.45);",
+        "   float r=g*(.13*on+.27*core*on)+g*1.2*flood*flood;",
+        "   if(on<=0.)continue;",
+        "   dr=smin(dr,length(p-c)-r,g*.55*core+g*.9*flood+.01);",
+        "  }",
+        "  d=smin(d,dr,g*.9*flood+.01);",
+        " }",
+        " return d;}",
+        "void main(){",
+        " vec2 q=(vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)/uDpr)-(uRes/uDpr)*vec2(.5,.5);",
+        " float maxD=length(uRes/uDpr)*.5;",
+        " vec3 navy=mix(vec3(.02,.05,.15),vec3(.09,.2,.48),cl(.5-q.y/(uRes.y/uDpr)+.2));",
+        " vec3 yel=vec3(.97,.84,0.);",
+        " float t=uT;vec3 col=navy;",
+        " float md=markSdf(q,t);float mA=(1.-smoothstep(-.8,.8,md))*(1.-sp(t,.85,1.1));",
+        " vec3 mCol=mix(vec3(1.),yel,sp(t,.65,.82));col=mix(col,mCol,mA);",
+        " float fa=1.-smoothstep(-.8,.8,fieldSdf(q,t,maxD));",
+        " float fr=1.-smoothstep(-.8,.8,fieldSdf(q+vec2(1.6,0.),t,maxD));",
+        " float fb=1.-smoothstep(-.8,.8,fieldSdf(q-vec2(1.6,0.),t,maxD));",
+        " float toY=sp(t,1.4,1.85);",
+        " vec3 dotCol=mix(vec3(1.),yel,toY);",
+        " col=vec3(mix(col.r,dotCol.r,fr),mix(col.g,dotCol.g,fa),mix(col.b,dotCol.b,fb));",
+        " gl_FragColor=vec4(col,1.);",
+        "}",
+      ].join("\n");
+
+      function makeGl(canvas, frag) {
+        if (!canvas) return null;
+        const off = () => {
+          canvas.style.display = "none";
+          return null;
+        };
+        canvas.addEventListener("webglcontextlost", off);
+        const gl = canvas.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: false });
+        if (!gl || gl.isContextLost()) return off();
+        gl.getExtension("OES_standard_derivatives");
+        const sh = (type, src) => {
+          const s = gl.createShader(type);
+          if (!s) return null;
+          gl.shaderSource(s, src);
+          gl.compileShader(s);
+          return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+        };
+        const vs = sh(gl.VERTEX_SHADER, VERT);
+        const fs = sh(gl.FRAGMENT_SHADER, "#extension GL_OES_standard_derivatives : enable\n" + frag);
+        if (!vs || !fs) return off();
+        const prog = gl.createProgram();
+        if (!prog) return off();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return off();
+        gl.useProgram(prog);
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(prog, "p");
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        const cache = {};
+        const u = (n) => (n in cache ? cache[n] : (cache[n] = gl.getUniformLocation(prog, n)));
+        return { gl, prog, u, tex: null };
+      }
+
+      function uploadTex(g, src) {
+        const { gl } = g;
+        if (!g.tex) g.tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, g.tex);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      }
+
+      function paintText(ctx, el, origin, dpr) {
+        const cs = getComputedStyle(el);
+        const r = el.getBoundingClientRect();
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.fillStyle = "#fff";
+        ctx.textBaseline = "alphabetic";
+        ctx.font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+        const ls = parseFloat(cs.letterSpacing);
+        if ("letterSpacing" in ctx) ctx.letterSpacing = (isNaN(ls) ? 0 : ls) + "px";
+        const m = ctx.measureText("Hg");
+        const ascent = m.fontBoundingBoxAscent || parseFloat(cs.fontSize) * 0.8;
+        const descent = m.fontBoundingBoxDescent || parseFloat(cs.fontSize) * 0.2;
+        const pad = (r.height - (ascent + descent)) / 2;
+        const raw = el.textContent || "";
+        const txt = cs.textTransform === "uppercase" ? raw.toUpperCase() : cs.textTransform === "lowercase" ? raw.toLowerCase() : raw;
+        ctx.fillText(txt, r.left - origin.left, r.top - origin.top + pad + ascent);
+        ctx.restore();
+      }
+
+      const hero = document.getElementById("home");
+      const loaderEl = document.getElementById("mit-loader");
+      const loaderCanvas = document.getElementById("mit-loader-canvas");
+      const inkCanvas = document.getElementById("mit-ink-canvas");
+      const nameEl = document.getElementById("mit-name");
+      const scriptEl = document.getElementById("mit-script");
+      const gadgetEl = document.getElementById("mit-gadget");
+      const reelEl = document.getElementById("showreel");
+      const reelCard = document.getElementById("mit-reel-card");
+      const reelImg = document.getElementById("mit-reel-img");
+      const aboutEl = document.getElementById("about");
+      const edgePath = document.getElementById("mit-edge-path");
+      const worksEl = document.getElementById("collection");
+      const worksCanvas = document.getElementById("mit-works-canvas");
+      const footEl = document.getElementById("contact");
+      const footCanvas = document.getElementById("mit-foot-canvas");
+      const signEl = document.getElementById("mit-sign");
+
+      const lg = !reduced ? makeGl(loaderCanvas, LOADER_FRAG) : null;
+      if ((reduced || !lg) && loaderEl) loaderEl.style.display = "none";
+
+      const inkGl = makeGl(inkCanvas, INK_FRAG);
+      const worksGl = makeGl(worksCanvas, INK_FRAG);
+      const footGl = makeGl(footCanvas, INK_FRAG);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+      const sizeCanvas = (c, box) => {
+        if (!c || !box) return { w: 1, h: 1 };
+        const r = box.getBoundingClientRect();
+        const w = Math.max(1, Math.round(r.width));
+        const h = Math.max(1, Math.round(r.height));
+        if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
+          c.width = Math.round(w * dpr);
+          c.height = Math.round(h * dpr);
+        }
+        return { w, h };
+      };
+
+      const paintHeroMask = () => {
+        if (!inkGl || !inkCanvas || !hero) return;
+        const c = document.createElement("canvas");
+        c.width = inkCanvas.width;
+        c.height = inkCanvas.height;
+        const x = c.getContext("2d");
+        if (!x) return;
+        const o = hero.getBoundingClientRect();
+        for (const el of [nameEl, scriptEl]) if (el) paintText(x, el, o, dpr);
+        uploadTex(inkGl, c);
+      };
+
+      const paintSignMask = () => {
+        if (!footGl || !footCanvas || !footEl || !signEl) return;
+        const c = document.createElement("canvas");
+        c.width = footCanvas.width;
+        c.height = footCanvas.height;
+        const x = c.getContext("2d");
+        if (!x) return;
+        paintText(x, signEl, footEl.getBoundingClientRect(), dpr);
+        uploadTex(footGl, c);
+      };
+
+      const TILES = ["#ff4b3a", "#9ff27a", "#ff6a1a", "#c9a7ff", "#4aa3ff", "#ffc2a1", "#ff8fd0", "#3fe0c5", "#ffb000", "#8ad1ff"];
+      function paintTiles() {
+        if (!worksGl || !worksEl || !worksCanvas) return;
+        const c = document.createElement("canvas");
+        c.width = worksCanvas.width;
+        c.height = worksCanvas.height;
+        const x = c.getContext("2d");
+        if (!x) return;
+        const o = worksEl.getBoundingClientRect();
+        x.scale(dpr, dpr);
+        x.fillStyle = "#ffffff";
+        x.fillRect(0, 0, c.width, c.height);
+        cards.filter((el) => !el.hidden).forEach((el, i) => {
+          const r = el.getBoundingClientRect();
+          const tile = el.dataset.tile || TILES[i % TILES.length];
+          const ink = TILES[(i + 4) % TILES.length];
+          x.fillStyle = tile;
+          x.fillRect(r.left - o.left, r.top - o.top, r.width + 1, r.height + 1);
+          x.save();
+          x.beginPath();
+          x.rect(r.left - o.left, r.top - o.top, r.width, r.height);
+          x.clip();
+          x.fillStyle = ink.toLowerCase() === tile.toLowerCase() ? "#0d0d0d" : ink;
+          x.font = "800 " + Math.round(r.width * 0.22) + "px 'Inter Tight', system-ui, sans-serif";
+          x.textBaseline = "middle";
+          x.fillText((el.dataset.title || "").toUpperCase(), r.left - o.left - r.width * 0.04, r.top - o.top + r.height * 0.5);
+          x.restore();
+        });
+        uploadTex(worksGl, c);
+      }
+
+      let heroBox = { w: 1, h: 1 };
+      let nameBox = { top: 1, h: 1 };
+      let worksBox = { w: 1, h: 1 };
+      let footBox = { w: 1, h: 1 };
+
+      const layout = () => {
+        heroBox = sizeCanvas(inkCanvas, hero);
+        if (nameEl && hero) {
+          const nr = nameEl.getBoundingClientRect();
+          nameBox = { top: nr.top - hero.getBoundingClientRect().top, h: Math.max(1, nr.height) };
+        }
+        sizeCanvas(loaderCanvas, hero);
+        worksBox = sizeCanvas(worksCanvas, worksEl);
+        footBox = sizeCanvas(footCanvas, footEl);
+        paintHeroMask();
+        paintSignMask();
+        paintTiles();
+      };
+
+      layout();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+      window.addEventListener("resize", layout);
+
+      let px = -1e4, py = -1e4, lastPx = -1e4, lastPy = -1e4;
+      window.addEventListener("pointermove", (e) => {
+        px = e.clientX;
+        py = e.clientY;
+      }, { passive: true });
+
+      const heroTrail = [];
+      const footTrail = [];
+      const now = () => performance.now() / 1000;
+      const t0 = now();
+      const pushTrail = (trail, x, y, r, hold, born = now()) => {
+        trail.push({ x, y, r, born, hold });
+        if (trail.length > 50) trail.shift();
+      };
+
+      const chain = Array.from({ length: 9 }, () => ({ x: 0, y: 0 }));
+      let chainInit = false;
+      const pts = new Float32Array(64 * 3);
+
+      const draw = (g, blobs, mode, ink, t) => {
+        if (!g) return;
+        const { gl } = g;
+        gl.viewport(0, 0, gl.canvas.width, gl.canvas.height);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        const n = Math.min(64, blobs.length);
+        pts.fill(0);
+        for (let i = 0; i < n; i++) {
+          pts[i * 3] = blobs[i].x;
+          pts[i * 3 + 1] = blobs[i].y;
+          pts[i * 3 + 2] = blobs[i].r;
+        }
+        gl.uniform2f(g.u("uRes"), gl.canvas.width, gl.canvas.height);
+        gl.uniform1f(g.u("uDpr"), dpr);
+        gl.uniform3fv(g.u("uPts"), pts);
+        gl.uniform1i(g.u("uCount"), n);
+        gl.uniform1f(g.u("uTime"), t);
+        gl.uniform3f(g.u("uInk"), ink[0], ink[1], ink[2]);
+        gl.uniform1i(g.u("uMode"), mode);
+        gl.uniform1f(g.u("uHasTex"), g.tex ? 1 : 0);
+        if (g.tex) {
+          gl.activeTexture(gl.TEXTURE0);
+          gl.bindTexture(gl.TEXTURE_2D, g.tex);
+          gl.uniform1i(g.u("uTex"), 0);
+        }
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      };
+
+      const inView = (el) => {
+        if (!el) return false;
+        const r = el.getBoundingClientRect();
+        return r.bottom > -50 && r.top < window.innerHeight + 50;
+      };
+
+      let wander = 0;
+      let swooshU = 0;
+      const frame = () => {
+        requestAnimationFrame(frame);
+        const tn = now();
+        const t = reduced ? 99 : tn - t0;
+        const vh = window.innerHeight;
+
+        if (lg && loaderEl) {
+          if (t < LOADER_END + 0.05) {
+            const g = lg.gl;
+            g.viewport(0, 0, g.canvas.width, g.canvas.height);
+            g.uniform2f(lg.u("uRes"), g.canvas.width, g.canvas.height);
+            g.uniform1f(lg.u("uDpr"), dpr);
+            g.uniform1f(lg.u("uT"), t);
+            g.drawArrays(g.TRIANGLES, 0, 3);
+            loaderEl.style.opacity = String(1 - easeOut3(span(t, T.loaderOut)));
+          } else if (loaderEl.style.display !== "none") {
+            loaderEl.style.display = "none";
+          }
+        }
+
+        if (scriptEl) {
+          scriptEl.style.setProperty("--w", (reduced ? 100 : easeInOut3(span(t, T.scriptWrite)) * 100).toFixed(1) + "%");
+        }
+        if (gadgetEl) {
+          const k = reduced ? 1 : easeOut3(span(t, T.gadgetIn));
+          const bob = reduced ? 0 : Math.sin(tn * 1.3) * 6;
+          gadgetEl.style.opacity = k.toFixed(3);
+          gadgetEl.style.transform =
+            "translate(-50%,calc(-50% + " + ((1 - k) * 35 + bob).toFixed(1) + "px)) rotate(" +
+            (reduced ? -10 : -10 + Math.sin(tn * 0.7) * 2.5).toFixed(2) + "deg)";
+        }
+
+        if (inkGl && hero && inView(hero)) {
+          const hr = hero.getBoundingClientRect();
+          const blobs = [];
+          const unit = nameBox.h / 180;
+          if (!reduced && t >= T.heroIn) {
+            const dropK = easeOut3(span(t, [T.heroIn, T.heroIn + 0.5]));
+            for (let j = 0; j < 14; j++) {
+              const u = j / 13;
+              const wob = Math.sin(tn * 1.7 - u * 4) * 6 * (1 - u);
+              blobs.push({
+                x: heroBox.w * (0.3 + 0.14 * u) + wob,
+                y: nameBox.top + nameBox.h * (0.04 - 0.38 * u + 0.11 * u * u) + Math.sin(tn * 2.1 - u * 3) * 3 * u,
+                r: Math.max(14, 42 * (1 - u)) * unit * dropK,
+              });
+            }
+            if (t < T.swoosh[1] + 0.05) {
+              const u = easeInOut3(span(t, T.swoosh));
+              const step = 38 * unit;
+              while (swooshU < u) {
+                const p = swooshAt(swooshU);
+                const hx = p[0] * heroBox.w;
+                const hy = nameBox.top + p[1] * nameBox.h;
+                const last = heroTrail[heroTrail.length - 1];
+                if (!last || Math.hypot(last.x - hx, last.y - hy) >= step) {
+                  pushTrail(heroTrail, hx, hy, 31 * unit * (0.88 + 0.2 * Math.sin(swooshU * 9)), 1.2, tn - (t - T.swoosh[0]) + swooshU * 1.6);
+                }
+                swooshU += 0.004;
+              }
+            }
+          }
+          const lx = px - hr.left;
+          const ly = py - hr.top;
+          if (!reduced && t > T.heroIn + 0.4 && lx > 0 && ly > 0 && lx < heroBox.w && ly < heroBox.h) {
+            const d = Math.hypot(px - lastPx, py - lastPy);
+            if (d > 14) {
+              const speed = Math.min(1, d / 60);
+              const steps = lastPx < -1e3 ? 1 : Math.min(6, Math.ceil(d / 22));
+              for (let s2 = 1; s2 <= steps; s2++) {
+                const f = s2 / steps;
+                pushTrail(heroTrail, lastPx < -1e3 ? lx : lx - (px - lastPx) * (1 - f), lastPx < -1e3 ? ly : ly - (py - lastPy) * (1 - f), (20 + 12 * speed) * unit, 0.35);
+              }
+              lastPx = px;
+              lastPy = py;
+            }
+          }
+          for (let i = heroTrail.length - 1; i >= 0; i--) {
+            const b = heroTrail[i];
+            const k = inkLife(tn - b.born, b.hold);
+            if (k <= 0) {
+              heroTrail.splice(i, 1);
+              continue;
+            }
+            blobs.push({ x: b.x, y: b.y + (1 - k) * 18 * unit, r: b.r * Math.sqrt(k) });
+          }
+          draw(inkGl, blobs.slice(-64), 0, [0.05, 0.05, 0.05], tn);
+        }
+
+        if (reelEl && reelCard) {
+          const r = reelEl.getBoundingClientRect();
+          const k = reduced ? 1 : easeInOut3(clamp01(-r.top / (vh * 0.7)));
+          const ix = (1 - k) * 12;
+          const iy = (1 - k) * 34;
+          reelCard.style.clipPath = "inset(" + iy.toFixed(2) + "% " + ix.toFixed(2) + "% 0% " + ix.toFixed(2) + "%)";
+          if (reelImg) reelImg.style.transform = "translate(-50%,-50%) scale(" + (1.14 - k * 0.1 + (reduced ? 0 : Math.sin(tn * 0.5) * 0.02)).toFixed(4) + ")";
+        }
+
+        if (aboutEl) {
+          const r = aboutEl.getBoundingClientRect();
+          const k = clamp01((vh - r.top) / (vh * 0.9));
+          if (edgePath) {
+            const bulge = (1 - k) * 100;
+            edgePath.setAttribute("d", "M0," + bulge.toFixed(1) + " C25," + (bulge * 0.15).toFixed(1) + " 75," + (bulge * 0.15).toFixed(1) + " 100," + bulge.toFixed(1) + " L100,101 L0,101 Z");
+          }
+          aboutEl.querySelectorAll("[data-line]").forEach((el, i) => {
+            const p = reduced ? 1 : easeOut3(clamp01((vh * 0.92 - el.getBoundingClientRect().top) / (vh * 0.25) - i * 0.05));
+            el.style.transform = "translateY(" + ((1 - p) * 105).toFixed(1) + "%)";
+          });
+        }
+
+        if (worksGl && worksEl && inView(worksEl)) {
+          const r = worksEl.getBoundingClientRect();
+          const inside = px > r.left && px < r.right && py > r.top && py < r.bottom;
+          if (!reduced) wander += 0.004;
+          const tw = reduced ? 0 : tn;
+          const tx = inside ? px - r.left : worksBox.w * (0.5 + 0.36 * Math.sin(wander * 2.1));
+          const ty = inside
+            ? py - r.top
+            : clamp01((vh * 0.5 - r.top) / Math.max(1, worksBox.h)) * worksBox.h + Math.sin(wander * 3.3) * worksBox.h * 0.08;
+          if (!chainInit) {
+            chain.forEach((c) => ((c.x = tx), (c.y = ty)));
+            chainInit = true;
+          }
+          chain.forEach((c, i) => {
+            const lead = i === 0 ? { x: tx, y: ty } : chain[i - 1];
+            const k = reduced ? 1 : i === 0 ? 0.06 : 0.2;
+            c.x += (lead.x - c.x) * k;
+            c.y += (lead.y - c.y) * k;
+          });
+          const base = Math.min(worksBox.w, 1400) * 0.145;
+          const blobs = chain.map((c, i) => ({ x: c.x, y: c.y, r: base * (1 - i * 0.08) * (1 + 0.12 * Math.sin(tw * 2.3 + i * 1.7)) }));
+          const head = chain[0];
+          for (let j = 0; j < 2; j++) {
+            const a2 = tw * (0.9 + j * 0.5) + j * 2.4;
+            blobs.push({ x: head.x + Math.cos(a2) * base * 0.75, y: head.y + Math.sin(a2) * base * 0.6, r: base * (0.42 - j * 0.08) });
+          }
+          draw(worksGl, blobs, 1, [0, 0, 0], tn);
+        }
+
+        if (footGl && footEl && inView(footEl)) {
+          const r = footEl.getBoundingClientRect();
+          const lx = px - r.left;
+          const ly = py - r.top;
+          if (!reduced && lx > 0 && ly > 0 && lx < footBox.w && ly < footBox.h) {
+            const d = Math.hypot(px - lastPx, py - lastPy);
+            if (d > 14) {
+              const steps = lastPx < -1e3 ? 1 : Math.min(6, Math.ceil(d / 24));
+              for (let s2 = 1; s2 <= steps; s2++) {
+                const f = s2 / steps;
+                pushTrail(footTrail, lastPx < -1e3 ? lx : lx - (px - lastPx) * (1 - f), lastPx < -1e3 ? ly : ly - (py - lastPy) * (1 - f), 26 + Math.min(1, d / 60) * 16, 0.6);
+              }
+              lastPx = px;
+              lastPy = py;
+            }
+          }
+          const blobs = [];
+          const tw = reduced ? 0 : tn;
+          const enter = reduced ? 1 : clamp01((vh - r.top) / Math.max(1, Math.min(footBox.h, vh * 0.6)));
+          const sx = Math.min(footBox.w * 0.8, Math.max(footBox.w * 0.2, chainInit ? chain[0].x : footBox.w * 0.5));
+          const poolY = footBox.h * 0.36;
+          const p1 = clamp01(enter / 0.45);
+          const p2 = easeOut3(clamp01((enter - 0.3) / 0.7));
+          if (p1 > 0 && p2 < 0.85) {
+            const len = p1 * poolY;
+            const sr = 14 + 12 * (1 - p2 / 0.85);
+            for (let y = -20; y < len; y += sr * 1.2) blobs.push({ x: sx + Math.sin(y * 0.02 + tw * 2) * 4, y, r: sr });
+          }
+          if (p2 > 0) {
+            const spread = 30 + p2 * footBox.w * 0.5;
+            const n = Math.min(40, Math.max(2, Math.ceil((2 * spread) / 34)));
+            for (let j = 0; j <= n; j++) {
+              const u = j / n;
+              const bx = sx - spread + u * 2 * spread + Math.sin(tw * 0.3) * 40;
+              const taper = Math.sin(Math.PI * u);
+              blobs.push({ x: bx, y: poolY + Math.sin(bx * 0.008 + tw * 0.8) * 12 + (u - 0.5) * 30, r: (26 + 18 * taper) * (0.7 + 0.3 * p2) });
+            }
+          }
+          const room = 64 - blobs.length;
+          for (let i = footTrail.length - 1; i >= 0; i--) {
+            const b = footTrail[i];
+            const k = inkLife(tn - b.born, b.hold);
+            if (k <= 0) {
+              footTrail.splice(i, 1);
+              continue;
+            }
+            if (footTrail.length - i <= room) blobs.push({ x: b.x, y: b.y + (1 - k) * 22, r: b.r * Math.sqrt(k) });
+          }
+          draw(footGl, blobs.slice(0, 64), 0, [0.965, 0.83, 0], tn);
+        }
+      };
+
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
